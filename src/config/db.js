@@ -2,8 +2,9 @@ import mongoose from "mongoose";
 
 export const connectDB = async () => {
   try {
-    await mongoose.connect("mongodb://localhost:27017/tienda-ropa");
-    console.log(" Mongo conectado");
+    await mongoose.connect(process.env.MONGO_URL);
+
+    console.log("Mongo conectado");
   } catch (error) {
     console.error(error);
   }
